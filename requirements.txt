@@ -1,0 +1,11 @@
+yfinance
+pandas
+numpy
+pyarrow
+scikit-learn
+xgboost
+joblib
+dvc[gs]
+pyyaml
+pytest
+ruff

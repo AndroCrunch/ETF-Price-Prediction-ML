@@ -1,0 +1,5 @@
+outs:
+- md5: 3212fc6057c5d1c14ca27f635b1fd476
+  size: 16088
+  hash: md5
+  path: bbus.parquet

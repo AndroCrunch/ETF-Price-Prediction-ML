@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+.ruff_cache/
+
+# Environment and credentials
+.env
+credentials.json
+service-account*.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MLflow
+mlruns/
+mlartifacts/
+*.db
+
+# IDE
+.vscode/
