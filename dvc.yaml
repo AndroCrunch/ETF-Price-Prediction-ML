@@ -7,6 +7,41 @@ stages:
       - data/raw/bbus.parquet
     params:
       - features
-      - paths
+      - paths.raw_data
+      - paths.processed_data
     outs:
       - data/processed/features.parquet
+
+  split:
+    cmd: python -m src.split_data
+    deps:
+      - src/split_data.py
+      - data/processed/features.parquet
+    params:
+      - split
+      - paths.processed_data
+      - paths.train_data
+      - paths.test_data
+      - paths.inference_data
+    outs:
+      - data/processed/train.parquet
+      - data/processed/test.parquet
+      - data/processed/inference.parquet
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - data/processed/train.parquet
+    params:
+      - features
+      - validation
+      - train
+      - paths.train_data
+      - paths.model
+      - paths.cv_metrics
+    outs:
+      - models/xgboost.joblib
+    metrics:
+      - reports/cv_metrics.json:
+          cache: false

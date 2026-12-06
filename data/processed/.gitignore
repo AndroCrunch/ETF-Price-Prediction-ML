@@ -1,1 +1,4 @@
 /features.parquet
+/train.parquet
+/test.parquet
+/inference.parquet

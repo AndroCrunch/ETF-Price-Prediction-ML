@@ -1,0 +1,79 @@
+{
+    "cv_mae": 0.007046202887612596,
+    "cv_rmse": 0.008996639569844995,
+    "cv_directional_accuracy": 0.45999999999999996,
+    "baseline_mae": 0.005627638010453349,
+    "baseline_rmse": 0.007112072953604534,
+    "folds": [
+        {
+            "fold": 1,
+            "train_size": 100,
+            "validation_size": 10,
+            "train_start": "2026-02-23 00:00:00",
+            "train_end": "2026-07-16 00:00:00",
+            "validation_start": "2026-07-20 00:00:00",
+            "validation_end": "2026-07-31 00:00:00",
+            "mae": 0.007702563178132405,
+            "rmse": 0.009757427309842581,
+            "directional_accuracy": 0.3,
+            "baseline_mae": 0.0078671124724095,
+            "baseline_rmse": 0.009997164913327816
+        },
+        {
+            "fold": 2,
+            "train_size": 100,
+            "validation_size": 10,
+            "train_start": "2026-03-09 00:00:00",
+            "train_end": "2026-07-30 00:00:00",
+            "validation_start": "2026-08-03 00:00:00",
+            "validation_end": "2026-08-14 00:00:00",
+            "mae": 0.005207063491576236,
+            "rmse": 0.007752494253509703,
+            "directional_accuracy": 0.4,
+            "baseline_mae": 0.004614540432117764,
+            "baseline_rmse": 0.00674062910792748
+        },
+        {
+            "fold": 3,
+            "train_size": 100,
+            "validation_size": 10,
+            "train_start": "2026-03-23 00:00:00",
+            "train_end": "2026-08-13 00:00:00",
+            "validation_start": "2026-08-17 00:00:00",
+            "validation_end": "2026-08-28 00:00:00",
+            "mae": 0.004454470758291473,
+            "rmse": 0.005385506039615619,
+            "directional_accuracy": 0.5,
+            "baseline_mae": 0.0040281078398906826,
+            "baseline_rmse": 0.00479621808900281
+        },
+        {
+            "fold": 4,
+            "train_size": 100,
+            "validation_size": 10,
+            "train_start": "2026-04-07 00:00:00",
+            "train_end": "2026-08-27 00:00:00",
+            "validation_start": "2026-08-31 00:00:00",
+            "validation_end": "2026-09-14 00:00:00",
+            "mae": 0.011358585723433123,
+            "rmse": 0.01302514253189269,
+            "directional_accuracy": 0.7,
+            "baseline_mae": 0.005982160450103524,
+            "baseline_rmse": 0.006337116533035293
+        },
+        {
+            "fold": 5,
+            "train_size": 100,
+            "validation_size": 10,
+            "train_start": "2026-04-21 00:00:00",
+            "train_end": "2026-09-11 00:00:00",
+            "validation_start": "2026-09-15 00:00:00",
+            "validation_end": "2026-09-28 00:00:00",
+            "mae": 0.0065083312866297425,
+            "rmse": 0.009062627714364382,
+            "directional_accuracy": 0.4,
+            "baseline_mae": 0.0056462688577452735,
+            "baseline_rmse": 0.00768923612472927
+        }
+    ]
+}

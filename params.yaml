@@ -15,6 +15,11 @@ features:
 paths:
   raw_data: data/raw/bbus.parquet
   processed_data: data/processed/features.parquet
+  train_data: data/processed/train.parquet
+  test_data: data/processed/test.parquet
+  inference_data: data/processed/inference.parquet
+  model: models/xgboost.joblib
+  cv_metrics: reports/cv_metrics.json
 
 split:
   test_size: 0.2

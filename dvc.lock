@@ -25,11 +25,91 @@ stages:
           - 5
           - 20
           forecast_horizon: 1
-        paths:
-          raw_data: data/raw/bbus.parquet
-          processed_data: data/processed/features.parquet
+        paths.processed_data: data/processed/features.parquet
+        paths.raw_data: data/raw/bbus.parquet
     outs:
     - path: data/processed/features.parquet
       hash: md5
       md5: 6ba1dfedc9a7bc7f74ae40f464241279
       size: 36210
+  split:
+    cmd: python -m src.split_data
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 6ba1dfedc9a7bc7f74ae40f464241279
+      size: 36210
+    - path: src/split_data.py
+      hash: md5
+      md5: 37e955de1e5718b048d2aebef36eb37f
+      size: 2418
+    params:
+      params.yaml:
+        paths.inference_data: data/processed/inference.parquet
+        paths.processed_data: data/processed/features.parquet
+        paths.test_data: data/processed/test.parquet
+        paths.train_data: data/processed/train.parquet
+        split:
+          test_size: 0.2
+          gap: 1
+    outs:
+    - path: data/processed/inference.parquet
+      hash: md5
+      md5: 8d29fe0a6e50db68425e00a2a629f386
+      size: 8768
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: c476f58a128a81449a22a3e627417268
+      size: 13879
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: 7dbd94b3010ecf1a537656d47a5811eb
+      size: 30687
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: 7dbd94b3010ecf1a537656d47a5811eb
+      size: 30687
+    - path: src/train.py
+      hash: md5
+      md5: 461e3796110bf076f4bf8002aa6d1523
+      size: 4980
+    params:
+      params.yaml:
+        features:
+          return_windows:
+          - 1
+          - 5
+          - 10
+          volatility_windows:
+          - 5
+          - 20
+          sma_windows:
+          - 5
+          - 20
+          forecast_horizon: 1
+        paths.cv_metrics: reports/cv_metrics.json
+        paths.model: models/xgboost.joblib
+        paths.train_data: data/processed/train.parquet
+        train:
+          n_estimators: 100
+          max_depth: 2
+          learning_rate: 0.03
+          random_state: 42
+          n_jobs: 1
+        validation:
+          n_splits: 5
+          max_train_size: 100
+          test_size: 10
+          gap: 1
+    outs:
+    - path: models/xgboost.joblib
+      hash: md5
+      md5: 4344bad0e4d36c8dad096210d587def5
+      size: 98375
+    - path: reports/cv_metrics.json
+      hash: md5
+      md5: ba94d2de53b799a10b34dd93df14439f
+      size: 3008
