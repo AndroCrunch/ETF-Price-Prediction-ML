@@ -20,6 +20,9 @@ paths:
   inference_data: data/processed/inference.parquet
   model: models/xgboost.joblib
   cv_metrics: reports/cv_metrics.json
+  test_metrics: reports/test_metrics.json
+  test_predictions: predictions/test_predictions.parquet
+  predictions: predictions/predictions.parquet
 
 split:
   test_size: 0.2
