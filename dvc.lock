@@ -72,10 +72,117 @@ stages:
       hash: md5
       md5: 7dbd94b3010ecf1a537656d47a5811eb
       size: 30687
+    - path: reports/best_params.json
+      hash: md5
+      md5: 11e2d08613d83bf316c275fbafa495bf
+      size: 299
     - path: src/train.py
       hash: md5
-      md5: 461e3796110bf076f4bf8002aa6d1523
-      size: 4980
+      md5: 0810af1fbec4c952d0440ffbda74a120
+      size: 10190
+    params:
+      params.yaml:
+        data.ticker: BBUS
+        features:
+          return_windows:
+          - 1
+          - 5
+          - 10
+          volatility_windows:
+          - 5
+          - 20
+          sma_windows:
+          - 5
+          - 20
+          forecast_horizon: 1
+        mlflow:
+          tracking_uri: http://127.0.0.1:5000
+          experiment_name: BBUS-Return-Prediction
+          registered_model_name: BBUS-XGBoost
+        paths.best_params: reports/best_params.json
+        paths.cv_metrics: reports/cv_metrics.json
+        paths.model: models/xgboost.joblib
+        paths.train_data: data/processed/train.parquet
+        validation:
+          n_splits: 5
+          max_train_size: 100
+          test_size: 10
+          gap: 1
+    outs:
+    - path: models/xgboost.joblib
+      hash: md5
+      md5: 17284475fb9e13a42cf2a2fc55c61016
+      size: 60630
+    - path: reports/cv_metrics.json
+      hash: md5
+      md5: 369a679e34ea2e14290d6c9faff1aa37
+      size: 3007
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: c476f58a128a81449a22a3e627417268
+      size: 13879
+    - path: models/xgboost.joblib
+      hash: md5
+      md5: 17284475fb9e13a42cf2a2fc55c61016
+      size: 60630
+    - path: src/evaluate.py
+      hash: md5
+      md5: 7a607b3169cdc5d08ceb9c0a79a73532
+      size: 3297
+    params:
+      params.yaml:
+        paths.model: models/xgboost.joblib
+        paths.test_data: data/processed/test.parquet
+        paths.test_metrics: reports/test_metrics.json
+        paths.test_predictions: predictions/test_predictions.parquet
+    outs:
+    - path: predictions/test_predictions.parquet
+      hash: md5
+      md5: a3598691df93a2f2e7a60f16ef5a2db9
+      size: 7787
+    - path: reports/test_metrics.json
+      hash: md5
+      md5: 85e6b187feff3092b58ed4616b35b5e4
+      size: 532
+  predict:
+    cmd: python -m src.predict
+    deps:
+    - path: data/processed/inference.parquet
+      hash: md5
+      md5: 8d29fe0a6e50db68425e00a2a629f386
+      size: 8768
+    - path: models/xgboost.joblib
+      hash: md5
+      md5: 17284475fb9e13a42cf2a2fc55c61016
+      size: 60630
+    - path: src/predict.py
+      hash: md5
+      md5: f73994db602b8cc6f26993a02b67f963
+      size: 1815
+    params:
+      params.yaml:
+        paths.inference_data: data/processed/inference.parquet
+        paths.model: models/xgboost.joblib
+        paths.predictions: predictions/predictions.parquet
+    outs:
+    - path: predictions/predictions.parquet
+      hash: md5
+      md5: 9f35e149dc94218af107ccbff27aa987
+      size: 4326
+  tune:
+    cmd: python -m src.tune
+    deps:
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: 7dbd94b3010ecf1a537656d47a5811eb
+      size: 30687
+    - path: src/tune.py
+      hash: md5
+      md5: 821eb922716d4d53ec61327f2fbc9e8c
+      size: 5891
     params:
       params.yaml:
         features:
@@ -90,9 +197,40 @@ stages:
           - 5
           - 20
           forecast_horizon: 1
-        paths.cv_metrics: reports/cv_metrics.json
-        paths.model: models/xgboost.joblib
+        mlflow:
+          tracking_uri: http://127.0.0.1:5000
+          experiment_name: BBUS-Return-Prediction
+          registered_model_name: BBUS-XGBoost
+        optimization:
+          n_trials: 30
+          direction: minimize
+          metric: mae
+          random_state: 42
+          search_space:
+            n_estimators:
+            - 50
+            - 300
+            max_depth:
+            - 1
+            - 4
+            learning_rate:
+            - 0.005
+            - 0.1
+            subsample:
+            - 0.6
+            - 1.0
+            colsample_bytree:
+            - 0.6
+            - 1.0
+            reg_alpha:
+            - 0.0001
+            - 10.0
+            reg_lambda:
+            - 0.0001
+            - 10.0
+        paths.best_params: reports/best_params.json
         paths.train_data: data/processed/train.parquet
+        paths.tuning_metrics: reports/tuning_metrics.json
         train:
           n_estimators: 100
           max_depth: 2
@@ -105,66 +243,11 @@ stages:
           test_size: 10
           gap: 1
     outs:
-    - path: models/xgboost.joblib
+    - path: reports/best_params.json
       hash: md5
-      md5: 4344bad0e4d36c8dad096210d587def5
-      size: 98375
-    - path: reports/cv_metrics.json
+      md5: 11e2d08613d83bf316c275fbafa495bf
+      size: 299
+    - path: reports/tuning_metrics.json
       hash: md5
-      md5: ba94d2de53b799a10b34dd93df14439f
-      size: 3008
-  evaluate:
-    cmd: python -m src.evaluate
-    deps:
-    - path: data/processed/test.parquet
-      hash: md5
-      md5: c476f58a128a81449a22a3e627417268
-      size: 13879
-    - path: models/xgboost.joblib
-      hash: md5
-      md5: 4344bad0e4d36c8dad096210d587def5
-      size: 98375
-    - path: src/evaluate.py
-      hash: md5
-      md5: 7a607b3169cdc5d08ceb9c0a79a73532
-      size: 3297
-    params:
-      params.yaml:
-        paths.model: models/xgboost.joblib
-        paths.test_data: data/processed/test.parquet
-        paths.test_metrics: reports/test_metrics.json
-        paths.test_predictions: predictions/test_predictions.parquet
-    outs:
-    - path: predictions/test_predictions.parquet
-      hash: md5
-      md5: 7a0ad676717e6985619e58f6c2d4cf6e
-      size: 7827
-    - path: reports/test_metrics.json
-      hash: md5
-      md5: 2a96dceb0d6e6ddb19fe472020a064f1
-      size: 528
-  predict:
-    cmd: python -m src.predict
-    deps:
-    - path: data/processed/inference.parquet
-      hash: md5
-      md5: 8d29fe0a6e50db68425e00a2a629f386
-      size: 8768
-    - path: models/xgboost.joblib
-      hash: md5
-      md5: 4344bad0e4d36c8dad096210d587def5
-      size: 98375
-    - path: src/predict.py
-      hash: md5
-      md5: f73994db602b8cc6f26993a02b67f963
-      size: 1815
-    params:
-      params.yaml:
-        paths.inference_data: data/processed/inference.parquet
-        paths.model: models/xgboost.joblib
-        paths.predictions: predictions/predictions.parquet
-    outs:
-    - path: predictions/predictions.parquet
-      hash: md5
-      md5: f1e11fa7e19725030bad6268d1013afe
-      size: 4326
+      md5: 64414c48d45aae7a76be3f10724844a3
+      size: 89

@@ -3,11 +3,11 @@
 __pycache__/
 *.pyc
 
-# Testing
+# Testing and linting
 .pytest_cache/
 .ruff_cache/
 
-# Environment and credentials
+# Credentials
 .env
 credentials.json
 service-account*.json
@@ -19,6 +19,8 @@ service-account*.json
 mlruns/
 mlartifacts/
 *.db
+*.db-shm
+*.db-wal
 
-# IDE
+# VS Code
 .vscode/

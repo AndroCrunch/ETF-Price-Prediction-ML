@@ -28,20 +28,58 @@ stages:
       - data/processed/test.parquet
       - data/processed/inference.parquet
 
-  train:
-    cmd: python -m src.train
+  # Optimize XGBoost hyperparameters using Optuna
+  # and log optimization experiments to MLflow
+  tune:
+    cmd: python -m src.tune
     deps:
-      - src/train.py
+      - src/tune.py
       - data/processed/train.parquet
     params:
       - features
       - validation
       - train
+      - optimization
+      - mlflow
+      - paths.train_data
+      - paths.best_params
+      - paths.tuning_metrics
+    outs:
+      - reports/best_params.json:
+          cache: false
+    metrics:
+      - reports/tuning_metrics.json:
+          cache: false
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - data/processed/train.parquet
+
+      # Use hyperparameters selected by Optuna
+      - reports/best_params.json
+
+    params:
+      # Include ETF ticker in experiment metadata
+      - data.ticker
+
+      - features
+      - validation
+
+      # Configure experiment tracking and model registration
+      - mlflow
+
+      # Specify the location of optimized hyperparameters
+      - paths.best_params
+
       - paths.train_data
       - paths.model
       - paths.cv_metrics
+
     outs:
       - models/xgboost.joblib
+
     metrics:
       - reports/cv_metrics.json:
           cache: false

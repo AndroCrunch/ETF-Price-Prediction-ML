@@ -9,3 +9,6 @@ dvc[gs]
 pyyaml
 pytest
 ruff
+optuna
+mlflow
+google-cloud-storage
