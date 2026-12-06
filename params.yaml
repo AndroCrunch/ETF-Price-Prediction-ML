@@ -1,3 +1,4 @@
+
 data:
   ticker: BBUS
   period: 1y
@@ -10,6 +11,10 @@ features:
   volatility_windows: [5, 20]
   sma_windows: [5, 20]
   forecast_horizon: 1
+
+paths:
+  raw_data: data/raw/bbus.parquet
+  processed_data: data/processed/features.parquet
 
 split:
   test_size: 0.2

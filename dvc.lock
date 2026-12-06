@@ -1,0 +1,35 @@
+schema: '2.0'
+stages:
+  transform:
+    cmd: python -m src.transform_data
+    deps:
+    - path: data/raw/bbus.parquet
+      hash: md5
+      md5: 3212fc6057c5d1c14ca27f635b1fd476
+      size: 16088
+    - path: src/transform_data.py
+      hash: md5
+      md5: d7b486d26e21ddf289a0f644df5f2bd2
+      size: 2303
+    params:
+      params.yaml:
+        features:
+          return_windows:
+          - 1
+          - 5
+          - 10
+          volatility_windows:
+          - 5
+          - 20
+          sma_windows:
+          - 5
+          - 20
+          forecast_horizon: 1
+        paths:
+          raw_data: data/raw/bbus.parquet
+          processed_data: data/processed/features.parquet
+    outs:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 6ba1dfedc9a7bc7f74ae40f464241279
+      size: 36210

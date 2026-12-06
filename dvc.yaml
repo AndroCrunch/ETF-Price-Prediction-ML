@@ -1,0 +1,12 @@
+
+stages:
+  transform:
+    cmd: python -m src.transform_data
+    deps:
+      - src/transform_data.py
+      - data/raw/bbus.parquet
+    params:
+      - features
+      - paths
+    outs:
+      - data/processed/features.parquet
