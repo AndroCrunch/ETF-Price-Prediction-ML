@@ -251,3 +251,34 @@ stages:
       hash: md5
       md5: 64414c48d45aae7a76be3f10724844a3
       size: 89
+  validate:
+    cmd: python -m src.validate_data
+    deps:
+    - path: data/raw/bbus.parquet
+      hash: md5
+      md5: 3212fc6057c5d1c14ca27f635b1fd476
+      size: 16088
+    - path: src/validate_data.py
+      hash: md5
+      md5: ef66c0558937be5d4706def735a3b863
+      size: 4307
+    params:
+      params.yaml:
+        data.ticker: BBUS
+        data_validation:
+          min_observations: 200
+          required_columns:
+          - date
+          - open
+          - high
+          - low
+          - close
+          - volume
+          - ticker
+        paths.raw_data: data/raw/bbus.parquet
+        paths.validation_report: reports/data_validation.json
+    outs:
+    - path: reports/data_validation.json
+      hash: md5
+      md5: b49cbfe60efae46f8cb41c4061733d25
+      size: 124

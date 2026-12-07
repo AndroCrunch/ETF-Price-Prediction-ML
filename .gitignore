@@ -24,3 +24,7 @@ mlartifacts/
 
 # VS Code
 .vscode/
+
+# Pytest coverage reports
+.coverage
+htmlcov/

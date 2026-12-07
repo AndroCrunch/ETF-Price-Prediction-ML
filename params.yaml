@@ -25,6 +25,7 @@ paths:
   predictions: predictions/predictions.parquet
   best_params: reports/best_params.json
   tuning_metrics: reports/tuning_metrics.json
+  validation_report: reports/data_validation.json
 
 split:
   test_size: 0.2
@@ -62,3 +63,14 @@ mlflow:
   tracking_uri: http://127.0.0.1:5000
   experiment_name: BBUS-Return-Prediction
   registered_model_name: BBUS-XGBoost
+
+data_validation:
+  min_observations: 200
+  required_columns:
+    - date
+    - open
+    - high
+    - low
+    - close
+    - volume
+    - ticker

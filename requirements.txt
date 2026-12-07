@@ -12,3 +12,5 @@ ruff
 optuna
 mlflow
 google-cloud-storage
+pytest
+pytest-cov

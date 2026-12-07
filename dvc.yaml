@@ -1,10 +1,28 @@
 
 stages:
+
+  # Validate raw historical data before feature engineering
+  validate:
+    cmd: python -m src.validate_data
+    deps:
+      - src/validate_data.py
+      - data/raw/bbus.parquet
+    params:
+      - data.ticker
+      - data_validation
+      - paths.raw_data
+      - paths.validation_report
+    outs:
+      - reports/data_validation.json:
+          cache: false
+
   transform:
     cmd: python -m src.transform_data
     deps:
       - src/transform_data.py
       - data/raw/bbus.parquet
+      # Require successful data validation before transformation
+      - reports/data_validation.json
     params:
       - features
       - paths.raw_data
@@ -28,8 +46,6 @@ stages:
       - data/processed/test.parquet
       - data/processed/inference.parquet
 
-  # Optimize XGBoost hyperparameters using Optuna
-  # and log optimization experiments to MLflow
   tune:
     cmd: python -m src.tune
     deps:
@@ -56,30 +72,18 @@ stages:
     deps:
       - src/train.py
       - data/processed/train.parquet
-
-      # Use hyperparameters selected by Optuna
       - reports/best_params.json
-
     params:
-      # Include ETF ticker in experiment metadata
       - data.ticker
-
       - features
       - validation
-
-      # Configure experiment tracking and model registration
       - mlflow
-
-      # Specify the location of optimized hyperparameters
       - paths.best_params
-
       - paths.train_data
       - paths.model
       - paths.cv_metrics
-
     outs:
       - models/xgboost.joblib
-
     metrics:
       - reports/cv_metrics.json:
           cache: false
