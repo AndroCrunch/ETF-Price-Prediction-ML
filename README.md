@@ -84,10 +84,9 @@ prices:
 
   `vol_5`, `vol_20`                   Rolling standard deviation of daily
                                       returns
-
-  `sma_ratio_5`, `sma_ratio_20`       Current close relative to its
-                                      rolling moving average
-  -----------------------------------------------------------------------
+  `sma_ratio_5`, `sma_ratio_20`       Current close relative to its rolling            
+                                      moving average
+  ----------------------------------- -----------------------------------
 
 The target is the forward return over the configured forecast horizon.
 Rows without sufficient historical feature data are removed, while the
@@ -174,23 +173,6 @@ ETF-Price-Prediction-ML/
 ├── requirements.txt         # Python dependencies
 └── .gitignore
 ```
-
-## Tech stack
-
-  Tool                   Purpose
-  ---------------------- -----------------------------------------------------
-  Python                 Pipeline implementation
-  pandas and NumPy       Data manipulation
-  yfinance               Historical market data retrieval
-  Parquet / PyArrow      Efficient dataset storage
-  scikit-learn           Time-series cross-validation and evaluation metrics
-  XGBoost                Regression model
-  Optuna                 Hyperparameter optimization
-  MLflow                 Experiment tracking and model registry
-  DVC                    Pipeline orchestration and data/model versioning
-  Google Cloud Storage   Remote storage support for DVC
-  pytest                 Automated testing
-  Ruff                   Code quality and linting
 
 ## Getting started
 
