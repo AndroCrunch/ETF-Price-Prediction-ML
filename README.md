@@ -1,7 +1,7 @@
 # ETF Price Prediction with Machine Learning
 
 An end-to-end machine learning project for forecasting the next-day
-return of the **BBUS ETF** using historical market data. The project is
+return of the selected ETFs using historical market data. The project is
 structured as a reproducible ML pipeline, with data validation, feature
 engineering, time-aware model development, hyperparameter optimization,
 experiment tracking, model evaluation, and inference.
