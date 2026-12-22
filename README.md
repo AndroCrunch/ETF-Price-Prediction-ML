@@ -16,8 +16,9 @@ model to estimate the next trading day's return.
 
 The target is defined as:
 
-\[ `\text{target}`{=tex}\_t =
-`\frac{\text{close}_{t+1}}{\text{close}_t}`{=tex} - 1 \]
+$$
+\text{target}_t = \frac{\text{close}_{t+1}}{\text{close}_t} - 1
+$$
 
 The current configuration in `params.yaml` uses:
 
@@ -376,4 +377,4 @@ Potential next steps include:
 
 ------------------------------------------------------------------------
 
-**Author:** [AndroCrunch](https://github.com/AndroCrunch)
+**Author:** Andro Kranjcevic
